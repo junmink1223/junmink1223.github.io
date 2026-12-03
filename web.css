@@ -12,6 +12,7 @@ section{ margin-top:56px; }
 .r4{ height:auto; grid-template-rows:auto; }
 .dgwrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
 a{ overflow-wrap:anywhere; }
+.masthead .lead, .intro, ul.pl li{ word-break:keep-all; overflow-wrap:break-word; }
 
 @media (max-width:860px){
   body{ box-shadow:none; }

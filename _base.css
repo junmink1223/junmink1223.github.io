@@ -38,7 +38,7 @@ body{
 .masthead .bar{ display:flex; gap:45px; margin-top:19.5px; padding-top:16.5px; border-top:1px solid rgba(255,255,255,.18); }
 .masthead .bi .l{ font-size:12.6px; letter-spacing:.1em; color:#93B4DE; font-weight:700; }
 .masthead .bi .v{ font-size:21px; font-weight:700; letter-spacing:-0.6px; margin-top:1.5px; }
-.masthead .bi .v .u{ font-size:14.25px; font-weight:600; color:#C6D6EA; margin-left:1.5px; letter-spacing:0; }
+.masthead .bi .v .u{ font-size:14.25px; font-weight:600; color:#C6D6EA; margin-left:6px; letter-spacing:0; }
 
 /* ── 타입 스케일 (전 섹션 공통) ──
    카드제목 11 / 카드본문 9.4 / 하단노트·리스트 9.1 / 라벨 8.5 / 인트로 10.2 / 표 9.5 */
