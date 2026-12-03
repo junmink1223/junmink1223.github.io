@@ -370,7 +370,7 @@ a{ color:var(--accent); text-decoration:none; border-bottom:1px solid var(--acce
         <span class="k">Data Cache · SWR</span><span>평균 395ms RPC → unstable_cache, 만료돼도 이전 값 즉시 응답</span>
         <span class="k">On-demand Revalidation</span><span>전체 무효화 → 테이블별 revalidateTag, Time-based Revalidation 1시간 안전망</span>
         <span class="k">쿼리 병렬화</span><span>직렬 왕복 2회 → embedded JOIN 1회, 독립 조회는 Promise.all</span>
-        <span class="k">Optimistic Update</span><span>참석 토글 즉시 반영, 실패 시 rollback</span>
+        <span class="k">Optimistic Update</span><span>참석 토글 즉시 반영, 실패 시 rollback · 버튼 잠금 대신 재진입 가드로 연타 중복 요청 차단</span>
       </div><div class="cw">성능 · PR #538 · #402 · #157 · #362</div></div>
       <div class="cs p"><div class="ct">PR마다 성능 자동 측정 및 검증 — Lighthouse CI, CodeRabbit</div><div class="kv">
         <span class="k">번들 분리</span><span>CSS import로 들어온 876KB 라이브러리 지연 로딩 → Lighthouse 49 → 83</span>
