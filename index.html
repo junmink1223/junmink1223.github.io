@@ -289,23 +289,29 @@ a{ color:var(--accent); text-decoration:none; border-bottom:1px solid var(--acce
   <div class="sh"><span class="n">02</span><h2>문제 해결 사례</h2><span class="c">문제 → 원인 → 해결 → 결과</span></div>
   <div class="r4">
     <div class="r4h"><span></span><span>문제</span><span>원인</span><span class="so">해결</span><span>결과</span></div>
-    <div class="r4r"><div class="r4t"><div class="no num">01</div><div class="pn">운영 전환 · DB 이관</div><div class="pt">운영 데이터 이관 중 코드 체계 불일치</div></div>
+    <div class="r4r"><div class="r4t"><div class="no num">01</div><div class="pn">개발 자동화 · 파이프라인</div><div class="pt">문서·DB 불일치와 늦은 결함 발견</div></div>
+      <div class="r4c"><div class="kw">결함이 테스트 단계에서야 발견</div><div class="ds">설계서와 실제 DB가 달랐고 개발자마다 코드 스타일이 달라, 결함 대부분이 테스트 단계에서야 드러나며 개발 일정이 조금씩 밀리기 시작했습니다.</div></div>
+      <div class="r4c"><div class="kw">개발 중 대조 절차 부재</div><div class="ds">개발자가 문서를 각자 해석해 작성했고, 개발 도중에 설계서·DB·개발표준과 대조하는 절차가 없었습니다.</div></div>
+      <div class="r4c so"><div class="kw">생성·검증·테스트·문서화 파이프라인</div><div class="ds">설계서·개발표준을 근거로 서버 소스를 생성하고 커밋마다 설계서·DB·소스를 교차 검증하도록 설계했습니다. 검증 결과서는 서버 개발자에게, 인터페이스 설계서는 화면 개발자에게 넘겼습니다.</div></div>
+      <div class="r4c"><div class="kw">33화면 중 23화면 생성</div><div class="ds">개발 단계 3개월간 전체 화면의 약 70%를 생성했고, 검증 결과서 26건과 인터페이스 설계서 159 URL을 만들었습니다.</div></div>
+    </div>
+    <div class="r4r"><div class="r4t"><div class="no num">02</div><div class="pn">개발 자동화 · 실호출 검증</div><div class="pt">정적 검사를 통과한 결함을 실제 호출로 검증</div></div>
+      <div class="r4c"><div class="kw">검사 통과 ≠ 정상 동작</div><div class="ds">코딩 규칙·정합성 검사를 모두 통과한 적금 통계 화면이 실제로는 다른 상품의 계약 데이터를 조회하고 있었습니다.</div></div>
+      <div class="r4c"><div class="kw">정적 검사의 한계</div><div class="ds">정적 검사는 소스가 설계서·테이블 구조와 맞는지만 볼 뿐, 실제로 어떤 데이터가 나오는지는 확인하지 못합니다.</div></div>
+      <div class="r4c so"><div class="kw">실호출 · 실DB 대조 단계 설계</div><div class="ds">파이프라인 검증 단계에서 API를 실제로 호출하고, 응답을 DB 조회 결과와 대조하도록 설계했습니다.</div></div>
+      <div class="r4c"><div class="kw">47.8MB → 37KB</div><div class="ds">응답이 다른 상품 계약 78,420건(47.8MB)인 것을 찾아 원인을 확정했고, 담당 개발자 수정 후 재호출에서 적금 67건(37KB)으로 정상화를 확인했습니다.</div></div>
+    </div>
+    <div class="r4r"><div class="r4t"><div class="no num">03</div><div class="pn">운영 전환 · DB 이관</div><div class="pt">운영 데이터 이관 중 코드 체계 불일치</div></div>
       <div class="r4c"><div class="kw">설계서 ≠ 운영 DB</div><div class="ds">운영 데이터를 새 구조로 옮겨야 했지만 설계서와 운영 DB가 달랐고, PK 없이 인덱스로만 관리되는 테이블도 있었습니다.</div></div>
       <div class="r4c"><div class="kw">코드 자릿수 · 기준정보 차이</div><div class="ds">상품코드가 원천 1자리, 신규 2자리였고 신규에만 있는 기준정보는 원천에 없어 그대로 옮기면 누락됐습니다.</div></div>
       <div class="r4c so"><div class="kw">변환 규칙 + 10단계 이관</div><div class="ds">운영 DB를 직접 조회해 변환 규칙을 정하고, 단계마다 검증하며 이관했습니다.</div></div>
       <div class="r4c"><div class="kw">163만 건 · 73항목 일치</div><div class="ds">12개 테이블 약 163만 건을 이관했고 건수·금액 합계·변환 규칙 대조가 모두 일치했습니다.</div></div>
     </div>
-    <div class="r4r"><div class="r4t"><div class="no num">02</div><div class="pn">운영 전환 · 정합성 검증</div><div class="pt">건수만으로는 잡을 수 없는 이관 오류 검증</div></div>
+    <div class="r4r"><div class="r4t"><div class="no num">04</div><div class="pn">운영 전환 · 정합성 검증</div><div class="pt">건수만으로는 잡을 수 없는 이관 오류 검증</div></div>
       <div class="r4c"><div class="kw">건수 일치 ≠ 데이터 일치</div><div class="ds">오픈 판정 기준은 건수·체크섬·채번값 일치였지만 확인할 쿼리가 없었고, 건수만 비교하면 값이 잘못 옮겨져도 통과됩니다.</div></div>
       <div class="r4c"><div class="kw">재생성 이관 · 채번값 정합</div><div class="ds">기존 테이블을 보관하고 새로 만들어 옮기는 방식이라 칸 단위 대조가 필요했고, 채번값도 이관 후 맞춰야 했습니다.</div></div>
       <div class="r4c so"><div class="kw">체크섬 · 채번 검증 쿼리 설계</div><div class="ds">기존 테이블은 칸별 해시 합으로, 행이 추가되는 테이블은 기대 건수와 행 대조로, 시퀀스 39개는 테이블 최대 번호와 비교하도록 만들었습니다.</div></div>
       <div class="r4c"><div class="kw">숨은 쓰기 경로 발견</div><div class="ds">운영 리허설의 불일치 1건을 추적해 이관 범위 밖의 쓰기 경로를 찾아냈습니다.</div></div>
-    </div>
-    <div class="r4r"><div class="r4t"><div class="no num">03</div><div class="pn">데이터 정합성</div><div class="pt">신규 상품 조회에 과거 입금 약 2만 건</div></div>
-      <div class="r4c"><div class="kw">신규 상품에 과거 입금 노출</div><div class="ds">신규 상품 입금내역 조회에 2018~2026년 입금 약 2만 건이 함께 나왔습니다.</div></div>
-      <div class="r4c"><div class="kw">가상계좌 재사용 · 원장 미경유</div><div class="ds">기존 상품의 가상계좌를 재편성해 옛 입금 21,437건이 남아 있었고, 쿼리가 원장을 거치지 않았습니다.</div></div>
-      <div class="r4c so"><div class="kw">실데이터 추적으로 원인 확정</div><div class="ds">이관 데이터로 오인될 뻔한 것을 실데이터로 추적해 조회 쿼리 결함으로 확정했습니다.</div></div>
-      <div class="r4c"><div class="kw">원장 기준 조회로 정리</div><div class="ds">조회 범위를 원장 기준으로 한정하도록 정리하고 테스트 지침에 반영했습니다.</div></div>
     </div>
   </div>
 </section>
