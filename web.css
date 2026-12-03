@@ -1,0 +1,78 @@
+/* ── 웹 전용 ──
+   _base.css · _extra.css · index.html <style> 은 인쇄본(A4) 스타일을 1.5배 키운 것.
+   여기서는 A4 전제(고정 여백·쪽나눔·고정 높이)를 풀고 좁은 화면 배치를 정한다. 반드시 마지막에 로드. */
+
+html{ background:var(--panel); }
+body{ max-width:1120px; margin:0 auto; background:var(--paper); box-shadow:0 0 0 1px var(--line); }
+.masthead{ padding:44px 48px 34px; }
+.page{ padding:4px 48px 48px; }
+section{ margin-top:56px; }
+.pb{ break-before:auto; }
+@media print{ .pb{ padding-top:0; } }
+.r4{ height:auto; grid-template-rows:auto; }
+.dgwrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+a{ overflow-wrap:anywhere; }
+
+@media (max-width:860px){
+  body{ box-shadow:none; }
+  .masthead{ padding:28px 20px 24px; }
+  .page{ padding:0 16px 32px; }
+  section{ margin-top:44px; }
+
+  .masthead .top{ flex-direction:column; gap:16px; }
+  .masthead h1{ font-size:26px; }
+  .masthead .who{ text-align:left; white-space:normal; border-right:none; padding-right:0;
+    border-left:2px solid #4A76B4; padding-left:12px; }
+  .masthead .bar{ flex-wrap:wrap; gap:14px 28px; }
+
+  .sh{ flex-wrap:wrap; row-gap:2px; }
+  .sh h2{ flex:1 1 0; min-width:0; }
+  .sh .c{ margin-left:0; width:100%; }
+  .p2 .blk .hd3:has(+ .dgwrap)::after{ content:' · 옆으로 밀어서 보기 →'; font-weight:600; letter-spacing:0; color:var(--accent); }
+
+  .caps, .mg4{ grid-template-columns:1fr 1fr; }
+  .kpis{ grid-template-columns:1fr 1fr !important; }
+  .kpi{ border-right:none; border-bottom:1px solid var(--line); }
+  .kpi:nth-child(odd){ border-right:1px solid var(--line); }
+  .kpi[style*="span 2"]{ border-right:none; }
+  .kpis > .kpi:last-child{ grid-column:1 / -1; border-right:none; border-bottom:none; }
+  /* 02 대표 프로젝트 KPI 는 4칸 → 2x2 그대로 */
+  .p2 .kpis > .kpi:last-child{ grid-column:auto; }
+  .p2 .kpi:nth-child(n+3){ border-bottom:none; }
+
+  .p1two, .harness, .cases, .two, .dec, .units, .prin, .eff{ grid-template-columns:1fr; }
+
+  .tl td:first-child{ width:auto; }
+  .tl td, .pjh .nm{ word-break:keep-all; }
+  .tl .small{ flex-direction:column; gap:0; }
+  .tl .rl, .tl .stk{ white-space:normal; text-align:left; }
+
+  .pjh{ flex-wrap:wrap; row-gap:4px; }
+  .pjh .tg{ margin-left:0; width:100%; }
+  .pjh .tg .tag{ margin:0 4px 0 0; }
+
+  /* 문제 해결 사례: 5열 표 → 사례별 카드, 열 머리말은 각 칸 앞 라벨로 */
+  .r4h{ display:none; }
+  .r4r{ grid-template-columns:1fr; border:1px solid var(--line); margin-bottom:14px; }
+  .r4c{ border-left:none; border-top:1px solid var(--hair); }
+  .r4c::before{ display:block; font-size:12px; font-weight:700; letter-spacing:.1em; color:var(--mute); margin-bottom:4px; }
+  .r4c.so::before{ color:var(--accent); }
+  .r4r > :nth-child(2)::before{ content:'문제'; }
+  .r4r > :nth-child(3)::before{ content:'원인'; }
+  .r4r > :nth-child(4)::before{ content:'해결'; }
+  .r4r > :nth-child(5)::before{ content:'결과'; }
+
+  .kv{ grid-template-columns:1fr; row-gap:2px; }
+  .kv .k{ white-space:normal; margin-top:6px; }
+
+  /* 파이프라인 구조도는 상자 안에서 가로 스크롤, 작은 워크플로우 도식은 화면 폭에 맞춤 */
+  svg.dg{ min-width:720px !important; }
+  .harness svg.dg{ min-width:0 !important; }
+
+  .foot{ flex-direction:column; gap:2px; }
+}
+
+@media (max-width:480px){
+  .caps, .mg4{ grid-template-columns:1fr; }
+  .masthead .bar .bi{ min-width:40%; }
+}

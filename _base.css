@@ -1,0 +1,177 @@
+<style>
+@page { size: A4; margin: 0; }
+
+/* 본문 서체 — Pretendard(있으면) → Noto Sans KR(설치됨) → 맑은 고딕 순.
+   Noto Sans KR 은 가변폰트라 500·600 중간 웨이트가 정상 렌더링된다. */
+:root{
+  --font: 'Pretendard Variable', Pretendard, 'Noto Sans KR', 'Malgun Gothic', '맑은 고딕', sans-serif;
+}
+
+:root{
+  --ink:#151A28; --sub:#525C73; --mute:#8A93A6;
+  --line:#DBE0EA; --hair:#EDF0F5; --panel:#F5F7FB;
+  --navy:#152A4A; --accent:#1E5395; --accent-soft:#E9F0F9; --accent-line:#B4C9E3;
+  --flag:#963020; --ok:#186B4A; --alt:#5B4A86; --alt-soft:#EFEBF7;
+  --paper:#FFFFFF;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{
+  font-family:var(--font);
+  color:var(--ink); background:var(--paper);
+  font-size:15.75px; line-height:1.62;
+  letter-spacing:-0.15px;
+  -webkit-text-size-adjust:100%;
+  -webkit-font-smoothing:antialiased;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.page{ padding:0 15mm 12mm; }
+.num{ font-variant-numeric:tabular-nums; }
+
+.masthead{ background:var(--navy); color:#fff; padding:28.5px 15mm 24px; }
+.masthead .top{ display:flex; align-items:flex-start; justify-content:space-between; gap:30px; }
+.masthead .kick{ font-size:13.2px; font-weight:700; letter-spacing:.2em; color:#93B4DE; }
+.masthead h1{ font-size:31.5px; font-weight:700; letter-spacing:-0.9px; line-height:1.22; margin-top:9px; }
+.masthead .champ{ text-align:right; white-space:nowrap; padding-top:3px; border-right:2px solid #4A76B4; padding-right:18px; }
+.masthead .champ .cl{ display:block; font-size:12.9px; font-weight:700; letter-spacing:.15em; color:#93B4DE; }
+.masthead .champ .cn{ display:block; font-size:21px; font-weight:600; margin-top:4.5px; letter-spacing:-0.3px; }
+.masthead .lead{ font-size:15.75px; color:#C6D6EA; margin-top:10.5px; max-width:1050px; line-height:1.6; }
+.masthead .bar{ display:flex; gap:45px; margin-top:19.5px; padding-top:16.5px; border-top:1px solid rgba(255,255,255,.18); }
+.masthead .bi .l{ font-size:12.6px; letter-spacing:.1em; color:#93B4DE; font-weight:700; }
+.masthead .bi .v{ font-size:21px; font-weight:700; letter-spacing:-0.6px; margin-top:1.5px; }
+.masthead .bi .v .u{ font-size:14.25px; font-weight:600; color:#C6D6EA; margin-left:1.5px; letter-spacing:0; }
+
+/* ── 타입 스케일 (전 섹션 공통) ──
+   카드제목 11 / 카드본문 9.4 / 하단노트·리스트 9.1 / 라벨 8.5 / 인트로 10.2 / 표 9.5 */
+section{ margin-top:27px; break-inside:avoid; }
+.sh{ display:flex; align-items:baseline; gap:13.5px; border-bottom:1.6px solid var(--ink); padding-bottom:7.5px; margin-bottom:13.5px; }
+.sh .n{ font-size:22.5px; font-weight:700; color:var(--accent); letter-spacing:-0.75px; }
+.sh h2{ font-size:21px; font-weight:700; letter-spacing:-0.52px; }
+.sh .c{ margin-left:auto; font-size:13.5px; color:var(--mute); }
+.intro{ font-size:15.3px; color:#39425A; line-height:1.62; margin-bottom:13.5px; max-width:1140px; }
+.intro b{ font-weight:700; color:var(--ink); }
+
+/* 도식 */
+.dgwrap{ border:1px solid var(--line); background:var(--paper); padding:15px 13.5px 12px; overflow-x:auto; }
+svg.dg{ display:block; width:100%; height:auto; min-width:700px; }
+.dg text{ font-family:var(--font); letter-spacing:-.1px; }
+.dg .bxNavy{ fill:var(--navy); }
+.dg .bxAcc{ fill:var(--accent); }
+.dg .bx{ fill:var(--paper); stroke:var(--line); stroke-width:1.1; }
+.dg .bxU{ fill:var(--paper); stroke:var(--accent-line); }
+.dg .bxI{ fill:var(--panel); stroke:var(--line); stroke-width:1.1; }
+.dg .band{ fill:var(--accent-soft); stroke:var(--accent-line); }
+.dg .bxC{ fill:var(--panel); stroke:var(--line); stroke-width:1.1; }
+.dg .chip{ fill:var(--paper); stroke:var(--accent-line); }
+.dg .panel{ fill:var(--panel); stroke:var(--line); }
+/* 도식 타입 — 한눈에 읽히도록 본문 대비 크게. 헤더 11.8 / 박스제목 11.6 / 항목 10.8
+   / 설명 9.8 / 강조 10.2 / 라벨 9.2 */
+.dg .tW,.dg .tWa{ fill:#fff; font-size:11.8px; font-weight:700; }
+.dg .tb{ fill:var(--ink); font-size:11.6px; font-weight:700; }
+.dg .t{ fill:var(--ink); font-size:10.8px; font-weight:600; }
+.dg .ts{ fill:var(--sub); font-size:9.8px; }
+.dg .tm{ fill:var(--mute); font-size:9.2px; font-weight:700; letter-spacing:.11em; }
+.dg .tc,.dg .tcc,.dg .tn{ fill:var(--accent); font-size:10.2px; font-weight:700; }
+.dg .code{ fill:#fff; font-size:10px; font-weight:700; letter-spacing:.06em; }
+.dg .cbg{ fill:var(--accent); }
+.dg .lnA{ stroke:var(--accent); stroke-width:1.4; fill:none; }
+.dg .lnG{ stroke:var(--mute); stroke-width:1.1; fill:none; stroke-dasharray:3.5 2.5; }
+.dgstep{ margin-top:15px; display:grid; grid-template-columns:repeat(5,1fr); gap:18px; }
+/* word-break:keep-all — 한글이 단어 중간에서 잘리는 것(“직접 열/람”)을 막는다. 칸이 좁아
+   반드시 필요. text-wrap:pretty 는 마지막 줄에 한 글자만 남는 것을 줄인다. */
+.dgstep div{ font-size:13.5px; color:var(--sub); line-height:1.58; padding:9px 0 0 19.5px;
+  position:relative; border-top:1px solid var(--line);
+  word-break:keep-all; overflow-wrap:break-word; text-wrap:pretty; }
+/* 번호 마커만 절대배치 — 본문 강조 <b> 까지 걸리면 마커 위에 겹쳐 찍힌다 */
+.dgstep div > b:first-child{ position:absolute; left:0; top:9px; color:var(--accent); font-weight:700; }
+.dgstep div b{ color:var(--ink); font-weight:700; }
+.dgstep div i{ font-style:normal; color:var(--ink); font-weight:600; }
+
+/* 카드 공통 — 원리(.pc) · 효과(.ec) · 특성(.fc) 동일 스케일 */
+.prin{ display:grid; grid-template-columns:repeat(3,1fr); gap:13.5px; }
+.pc,.ec{ border:1px solid var(--line); border-top:2.5px solid var(--accent); padding:15px 16.5px; }
+.fc{ border:1px solid var(--line); border-left:3px solid var(--accent); padding:15px 16.5px; }
+.pc .pn,.fc .pn{ font-size:12.75px; font-weight:700; letter-spacing:.1em; color:var(--mute); }
+.pc .pt,.fc .pt{ font-size:16.5px; font-weight:700; letter-spacing:-0.38px; margin-top:3px; }
+.pc .pd,.fc .pd{ font-size:14.1px; color:var(--sub); line-height:1.55; margin-top:7.5px; }
+.pc .pd b,.fc .pd b{ color:var(--ink); font-weight:600; }
+.pc .px{ font-size:13.65px; color:var(--accent); font-weight:600; margin-top:9px; padding-top:7.5px; border-top:1px dotted var(--line); line-height:1.5; }
+
+/* 단위 카드 */
+.units{ display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+.uc{ border:1px solid var(--line); }
+.uch{ display:flex; align-items:center; gap:13.5px; padding:10.5px 16.5px; background:var(--panel); border-bottom:1px solid var(--line); }
+.uch .cd{ font-size:13.65px; font-weight:700; letter-spacing:.06em; color:#fff; background:var(--accent); padding:3px 12px; border-radius:2px; }
+.uch .nm{ font-size:16.5px; font-weight:700; letter-spacing:-0.38px; }
+.uch .qt{ margin-left:auto; font-size:13.65px; font-weight:700; color:var(--accent); }
+.ucb{ padding:13.5px 16.5px; }
+.ucb .dsc{ font-size:14.1px; color:#39425A; line-height:1.55; }
+.steps{ margin-top:10.5px; display:grid; gap:4.5px; }
+.steps .s{ font-size:13.65px; color:var(--sub); line-height:1.5; padding-left:24px; position:relative; }
+.steps .s b{ position:absolute; left:0; top:0; color:var(--accent); font-weight:700; font-size:12.75px; }
+.steps .s i{ font-style:normal; color:var(--ink); font-weight:600; }
+.ef{ margin-top:10.5px; padding-top:9px; border-top:1px dotted var(--line); font-size:13.65px; color:#39425A; line-height:1.5; }
+.ef b{ color:var(--accent); font-weight:700; }
+
+/* 표 */
+.tw{ border:1px solid var(--line); }
+table{ width:100%; border-collapse:collapse; font-size:14.25px; }
+th{ text-align:left; font-weight:700; font-size:12.75px; letter-spacing:.04em; color:var(--sub); background:var(--panel); border-bottom:1px solid var(--line); padding:8.25px 15px; }
+td{ border-bottom:1px solid var(--hair); padding:9px 15px; vertical-align:top; line-height:1.5; }
+tr:last-child td{ border-bottom:none; }
+td.r,th.r{ text-align:right; } td.c,th.c{ text-align:center; }
+.lb{ font-weight:700; white-space:nowrap; }
+tfoot td{ border-top:1.4px solid var(--ink); font-weight:700; background:var(--panel); }
+.fl{ color:var(--flag); font-weight:700; } .okc{ color:var(--ok); font-weight:700; }
+.mono{ font-family:Consolas,monospace; font-size:13.5px; }
+/* 실행 예시 */
+.run{ border:1px solid var(--accent-line); background:var(--accent-soft); padding:13.5px 16.5px; }
+.run .rcmd{ font-family:Consolas,monospace; font-size:15px; font-weight:700; color:var(--accent); padding-bottom:9px; margin-bottom:9px; border-bottom:1px solid var(--accent-line); }
+.run .rcmd .pr{ margin-right:7.5px; }
+.run .rcmd .arg{ color:var(--ink); }
+.run .rcmd .rem{ font-family:var(--font); font-weight:600; font-size:13.2px; color:var(--sub); margin-left:9px; }
+.run .rl{ font-size:13.65px; color:#39425A; line-height:1.6; padding-left:3px; }
+.run .rl .ok{ display:inline-block; min-width:45px; font-size:12.45px; font-weight:700; color:var(--ok); letter-spacing:.04em; margin-right:9px; }
+.run .rout{ margin-top:10.5px; padding-top:9px; border-top:1px dashed var(--accent-line); font-size:13.95px; font-weight:700; color:var(--ink); }
+
+.cmd{ font-family:Consolas,monospace; font-size:14.1px; font-weight:700; color:#fff; background:var(--accent); padding:2.25px 12px; border-radius:2px; letter-spacing:.03em; }
+:root[data-theme="dark"] .cmd{ color:#101522; }
+@media (prefers-color-scheme:dark){ .cmd{ color:#101522; } }
+:root[data-theme="light"] .cmd{ color:#fff; }
+
+.two{ display:grid; grid-template-columns:1fr 1fr; gap:15px; align-items:start; }
+/* .eq — 좌우 박스 아랫단을 맞춘다. 내용은 그대로 두고 표·로그 박스만 남는 만큼 늘어난다.
+   (칼럼을 stretch 시킨 뒤 박스에 flex:1 을 줘서 여백을 박스가 흡수) */
+.two.eq{ align-items:stretch; }
+/* :not(.pq) 필수 — .pq 까지 flex 컨테이너가 되면 문단 속 <b> 조각이 각각 flex 아이템으로
+   블록화되어 한 줄씩 떨어진다. 높이를 맞출 대상은 표·로그를 감싼 래퍼 div 뿐이다. */
+.two.eq > div:not(.pq){ display:flex; flex-direction:column; }
+.two.eq > div > .tw,
+.two.eq > div > .run{ flex:1 1 auto; }
+.fcs{ display:grid; gap:13.5px; align-content:start; }
+.eff{ display:grid; grid-template-columns:repeat(2,1fr); gap:13.5px; }
+.ec .et{ font-size:16.5px; font-weight:700; letter-spacing:-0.38px; }
+.ec .ed{ font-size:14.1px; color:var(--sub); line-height:1.55; margin-top:7.5px; }
+.ec .ed b{ color:var(--ink); font-weight:600; }
+.ec .ev{ font-size:13.65px; color:var(--accent); font-weight:600; margin-top:9px; padding-top:7.5px; border-top:1px dotted var(--line); line-height:1.5; }
+
+.pq{ border-left:3px solid var(--accent); background:var(--panel); padding:15px 21px; font-size:14.7px; color:#333C50; line-height:1.6;
+  word-break:keep-all; overflow-wrap:break-word; text-wrap:pretty; }
+.pq b{ color:var(--ink); font-weight:700; }
+
+ul.pl{ list-style:none; display:grid; gap:6px; }
+ul.pl li{ font-size:14.1px; color:#3A4356; padding-left:16.5px; position:relative; line-height:1.5; }
+ul.pl li::before{ content:''; position:absolute; left:3px; top:9px; width:5.25px; height:5.25px; background:var(--mute); }
+ul.pl li b{ color:var(--ink); }
+
+.hd3{ font-size:12.75px; font-weight:700; letter-spacing:.08em; color:var(--sub); margin-bottom:9px; }
+/* 블록 머리말 — hd3 아래 한 줄. 표만 늘어놓지 않고 왜 그렇게 나뉘는지를 먼저 말한다. */
+.note{ font-size:14.1px; color:var(--sub); line-height:1.55; margin:-3px 0 10.5px; max-width:1290px;
+  word-break:keep-all; }
+.note b{ color:var(--ink); font-weight:600; }
+/* 블록 사이 간격 — 섹션 안에서 덩어리가 바뀔 때 */
+.blk{ margin-top:21px; }
+.foot{ margin-top:22.5px; border-top:1px solid var(--line); padding-top:9px; font-size:12.6px; color:var(--mute); display:flex; justify-content:space-between; }
+/* 페이지 나눔 — padding 은 인쇄에서만. 화면에서는 이 여백 때문에 섹션 간격이 혼자
+   14mm(약 53px) 벌어져 "여백이 제각각"으로 보였다. 화면은 section margin 18px 로 통일. */
+.pb{ break-before:page; }
+@media print{ .pb{ padding-top:14mm; } }

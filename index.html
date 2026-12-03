@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김준민 포트폴리오 · 금융 백엔드 개발자</title>
+<link rel="stylesheet" href="_base.css">
+<link rel="stylesheet" href="_extra.css">
+<style>
+/* 포트폴리오 전용 보정 */
+.kpis{ display:grid; grid-template-columns:repeat(5,1fr); gap:0; border:1px solid var(--line); }
+.kpi{ padding:13.5px 16.5px; border-right:1px solid var(--line); }
+.kpi:last-child{ border-right:none; }
+.kpi .l{ font-size:12.6px; font-weight:700; letter-spacing:.06em; color:var(--mute); }
+.kpi .v{ font-size:24px; font-weight:700; letter-spacing:-0.75px; color:var(--navy); margin-top:3px; }
+.kpi .v .u{ font-size:14.25px; font-weight:600; color:var(--sub); margin-left:3px; letter-spacing:0; }
+.kpi .s{ font-size:12.9px; color:var(--sub); margin-top:1.5px; }
+.caps{ display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+.cap{ border:1px solid var(--line); border-top:2.5px solid var(--accent); padding:19.5px 18px 22.5px; }
+.cap .pt{ font-size:16.5px; font-weight:700; letter-spacing:-0.38px; }
+.cap .pd{ font-size:14.1px; color:var(--sub); line-height:1.65; margin-top:10.5px; word-break:keep-all; }
+.stack td:first-child{ width:105px; }
+.stack td{ word-break:keep-all; }
+.tl td:first-child{ width:117px; white-space:nowrap; }
+.tl .small{ margin-top:1.5px; }
+.tl .rl{ color:var(--sub); font-weight:600; white-space:nowrap; }
+.tl .small{ display:flex; justify-content:space-between; gap:15px; }
+.tl .sep{ display:none; }
+.tl .stk{ text-align:right; white-space:nowrap; }
+.p1two{ display:grid; grid-template-columns:.85fr 1.15fr; gap:15px; align-items:stretch; }
+.p1two > div{ display:flex; flex-direction:column; }
+.p1two > div > .tw{ flex:1 1 auto; display:flex; }
+.p1two > div > .tw > table{ flex:1 1 auto; }
+.stack td{ vertical-align:middle; }
+.p1 .blk{ margin-top:48px; }
+.tl td{ padding-top:22.5px; padding-bottom:22.5px; }
+.p2 .blk{ margin-top:39px; }
+.p2 .kpi{ padding:21px 19.5px; }
+.p2 .ovw{ margin-bottom:21px; }
+.p2 .intro{ margin-bottom:18px; }
+.p1 .kpi{ padding:19.5px 18px; }
+.kv{ display:grid; grid-template-columns:auto 1fr; column-gap:15px; row-gap:7.5px; margin-top:10.5px; font-size:13.8px; line-height:1.5; color:var(--sub); word-break:keep-all; }
+.kv .k{ font-weight:700; color:var(--navy); white-space:nowrap; }
+.cs.p .kv .k{ color:var(--accent); }
+.kv2{ margin-top:12px; row-gap:9px; }
+.pr1{ font-size:14.1px; color:var(--sub); line-height:1.55; word-break:keep-all; border-left:3px solid var(--line); padding:6px 0 6px 13.5px; }
+.pr1 b{ color:var(--ink); }
+.chips{ display:flex; flex-wrap:wrap; gap:7.5px; }
+.chips{ gap:6px; }
+.chips span{ font-size:12.9px; font-weight:600; color:var(--navy); border:1px solid var(--line); padding:3px 9px; border-radius:2px; background:var(--paper); }
+.chips span.g{ border:none; background:none; color:var(--mute); padding-left:0; }
+.harness{ display:grid; grid-template-columns:1.15fr 1fr; gap:15px; align-items:start; }
+.loopflow{ font-family:Consolas,monospace; font-size:13.8px; color:var(--ink); background:var(--panel); border:1px solid var(--line); padding:12px 15px; line-height:1.7; white-space:pre; }
+a{ color:var(--accent); text-decoration:none; border-bottom:1px solid var(--accent-line); }
+.masthead a{ color:#fff; border-bottom-color:rgba(255,255,255,.35); }
+.lim{ font-size:13.8px; color:var(--sub); line-height:1.55; word-break:keep-all; }
+.lim b{ color:var(--ink); font-weight:600; }
+.cs.p{ border-left-color:var(--accent); }
+.dgwrap{ overflow:visible; } svg.dg{ min-width:0; }
+.wl{ display:grid; grid-template-columns:auto 1fr; gap:15px 21px; align-items:center; border:1px solid var(--accent-line); background:var(--accent-soft); padding:13.5px 18px; }
+.wl .big{ font-size:25.5px; font-weight:700; color:var(--navy); letter-spacing:-0.75px; white-space:nowrap; }
+.wl .big .u{ font-size:15px; color:var(--sub); font-weight:600; }
+.cs.p .cw{ color:var(--accent); }
+.dc.wide{ grid-column:1 / -1; }
+.dc{ break-inside:avoid; }
+.mg4{ display:grid; grid-template-columns:repeat(4,1fr); gap:15px; }
+.mg4 > div{ border:1px solid var(--line); border-left:3px solid var(--accent); padding:24px 21px 30px; }
+.mg4 .kw{ font-size:18.9px; font-weight:700; color:var(--navy); letter-spacing:-0.45px; }
+.mg4 .ds{ font-size:14.7px; color:var(--sub); line-height:1.7; margin-top:12px; word-break:keep-all; }
+.r4{ display:grid; grid-template-rows:auto repeat(4,1fr); height:1290px; margin-top:6px; }
+.r4h, .r4r{ display:grid; grid-template-columns:225px repeat(4,1fr); }
+.r4h span{ font-size:12.9px; font-weight:700; letter-spacing:.1em; color:var(--mute); padding:13.5px 18px; border-bottom:1px solid var(--line); }
+.r4h span.so{ color:var(--accent); }
+.r4r{ border-bottom:1px solid var(--line); }
+.r4t{ background:var(--panel); padding:24px 21px; border-left:3px solid var(--accent); }
+.r4t .no{ font-size:27px; font-weight:700; color:var(--accent); letter-spacing:-0.75px; }
+.r4t .pn{ font-size:12.6px; font-weight:700; letter-spacing:.06em; color:var(--mute); margin-top:12px; }
+.r4t .pt{ font-size:17.4px; font-weight:700; letter-spacing:-0.45px; line-height:1.45; margin-top:7.5px; word-break:keep-all; color:var(--ink); }
+.r4c{ padding:24px 19.5px; border-left:1px solid var(--hair); }
+.r4c .kw{ font-size:16.8px; font-weight:700; color:var(--navy); line-height:1.4; letter-spacing:-0.3px; word-break:keep-all; }
+.r4c .ds{ font-size:14.1px; color:var(--sub); line-height:1.7; margin-top:12px; word-break:keep-all; }
+.r4c.so{ background:var(--accent-soft); }
+.r4c.so .kw{ color:var(--accent); }
+.ovw{ display:grid; grid-template-columns:auto 1fr; gap:9px 18px; align-items:center; background:var(--panel); border:1px solid var(--line); padding:13.5px 18px; margin:-3px 0 15px; font-size:14.7px; line-height:1.5; word-break:keep-all; }
+.ovw .k{ font-size:12.9px; font-weight:700; color:#fff; padding:3px 10.5px; border-radius:2px; letter-spacing:.04em; }
+.ovw .ph{ display:grid; grid-template-columns:auto 1fr; gap:3px 15px; }
+.ovw .pk{ font-size:13.2px; font-weight:700; color:var(--navy); white-space:nowrap; }
+.ovw .k.ro{ background:var(--navy); } .ovw .k.pr{ background:var(--flag); } .ovw .k.so{ background:var(--accent); }
+</style>
+<link rel="stylesheet" href="web.css">
+</head>
+<body>
+
+<!-- ═══════════════ P1 — 프로필 ═══════════════ -->
+<header class="masthead">
+  <div class="top">
+    <div>
+      <div class="kick">PORTFOLIO</div>
+      <h1>금융 업무시스템 백엔드 개발자<br>AI 개발 자동화</h1>
+    </div>
+    <div class="who">
+      <span class="cl">BACKEND DEVELOPER</span>
+      <span class="cn">김준민</span>
+      <span class="ce"><a href="mailto:junmink1223@gmail.com">junmink1223@gmail.com</a></span>
+      <span class="ce"><a href="tel:010-9417-4076">010-9417-4076</a></span>
+    </div>
+  </div>
+  <p class="lead">금융 SI에서 3년 8개월간 채권·단기금융·대체투자·공제회 연금·적금 업무시스템을 개발했습니다. <b>Java/Spring Boot 서버, Nexacro 화면, Oracle·Tibero DB</b>를 모두 담당했습니다. 현재 프로젝트에서는 <b>Claude Code 기반 개발 자동화 파이프라인</b>을 구축해 팀 개발에 적용하고 있습니다. 사이드 프로젝트로 2개 팀 회원 약 150명이 사용하는 <b>모임 웹 서비스</b>를 팀원들과 개발·운영하고 있습니다.</p>
+  <div class="bar">
+    <div class="bi"><div class="l">경력</div><div class="v num">3년 8개월<span class="u">2023.04~</span></div></div>
+    <div class="bi"><div class="l">금융 프로젝트</div><div class="v num">5<span class="u">건</span></div></div>
+    <div class="bi"><div class="l">NEXACRO 프로젝트</div><div class="v num">4<span class="u">건</span></div></div>
+    <div class="bi"><div class="l">현재 프로젝트 내 역할</div><div class="v">개발 리딩<span class="u">팀원 4~5명</span></div></div>
+    <div class="bi"><div class="l">사이드 프로젝트 회원</div><div class="v num">약 150<span class="u">명 · 2팀</span></div></div>
+  </div>
+</header>
+
+<div class="page">
+
+<section class="p1">
+  <div class="sh"><span class="n">01</span><h2>프로필 요약</h2><span class="c">핵심 역량 · 기술 스택 · 프로젝트 이력</span></div>
+
+  <div class="hd3">핵심 역량</div>
+  <div class="caps">
+    <div class="cap"><div class="pt">금융 업무 개발</div><div class="pd">채권·단기금융·대체투자·공제회 연금·적금의 주문·거래·지급 로직 개발</div></div>
+    <div class="cap"><div class="pt">주력 스택</div><div class="pd">Spring Boot · Nexacro · Oracle 계열 DB 기반으로 4개 금융 프로젝트 개발</div></div>
+    <div class="cap"><div class="pt">개발 자동화</div><div class="pd">코드 생성 도구부터 AI 기반 생성·검증 파이프라인까지 반복 작업 자동화</div></div>
+    <div class="cap"><div class="pt">표준·정합성 중시</div><div class="pd">개발표준 검증·코드리뷰를 기본으로, 문서보다 실제 DB를 확인하고 정규화된 구조 지향</div></div>
+    <div class="cap"><div class="pt">개발 리딩</div><div class="pd">팀원 4~5명 소스 배분과 검증·코드리뷰·테스트·일정 관리</div></div>
+  </div>
+
+  <div class="p1two blk">
+    <div>
+      <div class="hd3">기술 스택</div>
+      <div class="tw"><table class="stack">
+        <tr><td class="lb">Language</td><td>Java, JavaScript, TypeScript, SQL</td></tr>
+        <tr><td class="lb">Backend</td><td>Spring Boot, Spring, MyBatis, JPA</td></tr>
+        <tr><td class="lb">UI</td><td>Nexacro, eXBuilder6, Next.js(React)</td></tr>
+        <tr><td class="lb">Database</td><td>Oracle, Tibero, PostgreSQL(Supabase)</td></tr>
+        <tr><td class="lb">배포 · CI</td><td>JEUS(WAS), Vercel, GitHub Actions</td></tr>
+        <tr><td class="lb">Tools</td><td>Eclipse, IntelliJ, Git, SVN</td></tr>
+        <tr><td class="lb">AI</td><td>Claude Code, 에이전트 워크플로우 설계, 개발 자동화 파이프라인 구축</td></tr>
+      </table></div>
+    </div>
+    <div>
+      <div class="hd3">프로젝트 이력</div>
+      <div class="tw"><table class="tl">
+        <tr><td class="num">26.04 ~ 현재</td><td><b>공제회 신규 금융상품 개발</b><div class="small"><span class="rl">개발 리딩</span><span class="stk">Spring Boot · WebSquare</span></div></td></tr>
+        <tr><td class="num">25.09 ~ 26.04</td><td><b>군인공제회 장기간부도약적금 도입</b><div class="small"><span class="rl">지급 프로세스 개발 · 소스 검증</span><span class="stk">Spring Boot · Nexacro</span></div></td></tr>
+        <tr><td class="num">24.11 ~ 25.09</td><td><b>백오피스 솔루션 고도화</b><div class="small"><span class="rl">프레임워크 전환 · 리팩토링</span><span class="stk">Spring Boot · eXBuilder6</span></div></td></tr>
+        <tr><td class="num">24.04 ~ 24.10</td><td><b>한국수출입은행 공급망안정화기금</b><div class="small"><span class="rl">기금 추가 개발 주도 · 서버 관리·배포</span><span class="stk">Spring Boot · Nexacro</span></div></td></tr>
+        <tr><td class="num">23.05 ~ 23.12</td><td><b>교보생명보험 특별계정 운용성과시스템</b><div class="small"><span class="rl">대체투자 거래 개발 · 서버 관리·배포</span><span class="stk">Spring · Nexacro</span></div></td></tr>
+        <tr><td class="num">26.03 ~ 현재</td><td><b>사이드 · 러닝크루 모임 웹 서비스</b><div class="small"><span class="rl">DB 설계·운영 · 성능 개선</span><span class="stk">Next.js · Supabase</span></div></td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="pq blk">구성: <b>02</b> 대표 프로젝트 상세 · <b>03</b> 금융 업무시스템 개발 이력 · <b>04</b> 사이드 프로젝트(웹 서비스 운영)</div>
+</section>
+
+<!-- ═══════════════ P2 — 대표 프로젝트 ═══════════════ -->
+<section class="pb p2">
+  <div class="sh"><span class="n">02</span><h2>대표 프로젝트 — 공제회 신규 연금·적금 상품 · AI 개발 자동화</h2><span class="c">2026.04 ~ 현재 · Spring Boot · WebSquare · Tibero</span></div>
+
+  <p class="intro">공제회 신규 연금·적금 상품의 <b>가입·수납·지급 API</b>를 개발하는 프로젝트입니다.</p>
+  <div class="ovw">
+    <div class="k ro">역할</div><div class="ph"><span class="pk">개발 단계</span><span><b>개발 리딩</b>(팀원 4~5명) — 자동화 파이프라인 설계·구축 · 소스 배분 · 코드리뷰 · 일정 관리</span><span class="pk">개발 이후</span><span><b>DB 이관 스크립트 작성</b> · Code Insure <b>개발표준·룰 검증</b> · 소스 수정</span></div>
+    <div class="k pr">문제</div><div>문서와 실제 DB 불일치 · 개발자마다 다른 코드 스타일 · 결함 대부분이 <b>테스트 단계에서야</b> 발견</div>
+    <div class="k so">해결</div><div><b>Claude Code 기반 개발 자동화 파이프라인</b> 구축<br>소스 생성 → 담당 개발자 추가 개발 → 정적 검증 → 수정 개발 → 재검증·API 테스트 → 인터페이스·프로세스 설계서 작성</div>
+  </div>
+
+  <div class="kpis" style="grid-template-columns:repeat(4,1fr)">
+    <div class="kpi"><div class="l">적용 기간</div><div class="v num">3<span class="u">개월</span></div><div class="s">개발 단계 · 2026.07 ~ 10</div></div>
+    <div class="kpi"><div class="l">자동 생성 화면</div><div class="v num">23<span class="u">/ 33화면</span></div><div class="s">전체 화면의 약 70%</div></div>
+    <div class="kpi"><div class="l">검증 결과서</div><div class="v num">26<span class="u">건</span></div><div class="s">16화면 · 재검증 차수 포함</div></div>
+    <div class="kpi"><div class="l">인터페이스 설계서</div><div class="v num">159<span class="u">URL</span></div><div class="s">감리 제출 통합본</div></div>
+  </div>
+  <div class="small" style="text-align:right;margin-top:3px">2026.09 작업 장부 기준 누적 수치</div>
+
+  <div class="blk">
+    <div class="hd3">파이프라인 구조</div>
+    <div class="dgwrap">
+<svg class="dg" viewBox="0 0 980 514" role="img" aria-label="개발 자동화 파이프라인 구조도">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--mute)"/></marker>
+  </defs>
+
+  <!-- ① 입력 문서 : 두 줄(GEN~TEST) 높이와 같게 -->
+  <rect class="bxI" x="4" y="56" width="136" height="336" rx="3"/>
+  <text class="tm" x="18" y="82">① 입력 문서</text>
+  <text class="t" x="18" y="128">화면설계서</text>
+  <text class="t" x="18" y="168">테이블정의서</text>
+  <text class="t" x="18" y="208">개발표준 가이드</text>
+  <text class="t" x="18" y="248">API 목록</text>
+  <text class="t" x="18" y="288">메뉴구조도</text>
+  <text class="ts" x="18" y="372">일부 문서 직접 보완</text>
+  <path class="lnA" d="M140 112 H163" marker-end="url(#ah)"/>
+
+  <!-- ② 명세 정리 : GEN 과 같은 높이 -->
+  <rect class="bxNavy" x="166" y="56" width="124" height="112" rx="3"/>
+  <text class="tW" x="180" y="84">② 명세 정리</text>
+  <text x="180" y="116" style="fill:#C6D6EA;font-size:10px">화면 단위 입력 명세</text>
+  <text x="180" y="146" style="fill:#fff;font-size:10px;font-weight:700">개발자 직접 수행</text>
+
+  <!-- ③ 파이프라인 : GEN → 개발자 추가 개발 → VAL ─(수정 개발, 커밋마다 VAL 재수행)→ TEST → DOC -->
+  <rect class="band" x="316" y="8" width="448" height="428" rx="4"/>
+  <text class="tc" x="332" y="32" style="font-size:11.5px">③ 개발 자동화 파이프라인 <tspan style="fill:var(--accent)">— 직접 설계·구축</tspan></text>
+  <text class="ts" x="748" y="32" text-anchor="end">화면 ID 단위 실행</text>
+  <path class="lnA" d="M290 112 H333" marker-end="url(#ah)"/>
+
+  <rect class="bxU" x="336" y="56" width="150" height="112" rx="3"/>
+  <rect class="cbg" x="348" y="72" width="42" height="17" rx="2"/><text class="code" x="369" y="84.5" text-anchor="middle">GEN</text>
+  <text class="tb" x="398" y="85">서버소스 생성</text>
+  <text class="ts" x="348" y="128">Controller · Service</text>
+  <text class="ts" x="348" y="146">DAO · SQL</text>
+  <rect class="bxU" x="594" y="56" width="150" height="112" rx="3"/>
+  <rect class="cbg" x="606" y="72" width="42" height="17" rx="2"/><text class="code" x="627" y="84.5" text-anchor="middle">VAL</text>
+  <text class="tb" x="656" y="85">정적 검증</text>
+  <text class="ts" x="606" y="128">설계서 · DB · 소스</text>
+  <text class="ts" x="606" y="146">교차 검증</text>
+  <rect class="bxU" x="336" y="280" width="150" height="112" rx="3"/>
+  <rect class="cbg" x="348" y="296" width="42" height="17" rx="2"/><text class="code" x="369" y="308.5" text-anchor="middle">TEST</text>
+  <text class="tb" x="398" y="309">재검증 · 테스트</text>
+  <text class="ts" x="348" y="352">API 호출 결과와</text>
+  <text class="ts" x="348" y="370">DB 조회 결과 비교</text>
+  <rect class="bxU" x="594" y="280" width="150" height="112" rx="3"/>
+  <rect class="cbg" x="606" y="296" width="42" height="17" rx="2"/><text class="code" x="627" y="308.5" text-anchor="middle">DOC</text>
+  <text class="tb" x="656" y="309">설계서 작성</text>
+  <text class="ts" x="606" y="352">인터페이스 설계서</text>
+  <text class="ts" x="606" y="370">프로세스 설계서</text>
+
+  <rect class="bxNavy" x="498" y="102" width="84" height="20" rx="3"/>
+  <text x="540" y="115.5" text-anchor="middle" style="fill:#fff;font-size:9px;font-weight:700">개발자 추가 개발</text>
+  <path class="lnA" d="M486 112 H495" marker-end="url(#ah)"/>
+  <path class="lnA" d="M582 112 H591" marker-end="url(#ah)"/>
+  <path class="lnA" d="M669 168 V224 H582"/>
+  <rect class="bxNavy" x="498" y="214" width="84" height="20" rx="3"/>
+  <text x="540" y="227.5" text-anchor="middle" style="fill:#fff;font-size:9px;font-weight:700">수정 개발</text>
+  <path class="lnA" d="M498 224 H411 V277" marker-end="url(#ah)"/>
+  <path class="lnG" d="M560 214 V198 H614 V171" marker-end="url(#ag)"/>
+  <text class="ts" x="540" y="250" text-anchor="middle">커밋마다 재검증</text>
+  <path class="lnA" d="M486 336 H591" marker-end="url(#ah)"/>
+  <rect class="bxNavy" x="336" y="410" width="10" height="8" rx="1"/>
+  <text class="ts" x="351" y="417.5">개발자 직접 수행 · 나머지는 자동 수행</text>
+
+  <!-- ④ 전달 : 각 줄과 같은 높이 -->
+  <path class="lnA" d="M744 112 H787" marker-end="url(#ah)"/>
+  <path class="lnA" d="M744 336 H787" marker-end="url(#ah)"/>
+  <rect class="bx" x="790" y="56" width="186" height="112" rx="3"/>
+  <text class="tm" x="804" y="80">④ 전달 — 서버 개발자</text>
+  <text class="t" x="804" y="114">검증 결과서 · 인계 문서</text>
+  <text class="ts" x="804" y="132">지적사항별 파일·라인 명시</text>
+  <text class="ts" x="804" y="149">→ 추가 확인 없이 바로 수정</text>
+  <rect class="bx" x="790" y="280" width="186" height="112" rx="3"/>
+  <text class="tm" x="804" y="304">④ 전달 — 화면 개발자</text>
+  <text class="t" x="804" y="338">인터페이스 설계서</text>
+  <text class="ts" x="804" y="356">확정된 규격으로 화면 개발</text>
+  <text class="ts" x="804" y="373">→ 서버 변경에 따른 재작업 감소</text>
+
+  <!-- ⑤ 연동 환경 : 칩 3개 동일 폭, 우측 끝 = 전달 박스 우측 끝 -->
+  <rect class="panel" x="316" y="450" width="660" height="60" rx="3"/>
+  <text class="tm" x="332" y="475">⑤ 연동 환경</text>
+  <text class="ts" x="332" y="493">실제 소스·DB 기준</text>
+  <rect class="chip" x="446" y="460" width="168" height="40" rx="3"/>
+  <text class="t" x="530" y="484" text-anchor="middle">서버소스 Git</text>
+  <rect class="chip" x="623" y="460" width="168" height="40" rx="3"/>
+  <text class="t" x="707" y="484" text-anchor="middle">화면소스 Git</text>
+  <rect class="chip" x="800" y="460" width="168" height="40" rx="3"/>
+  <text class="t" x="884" y="484" text-anchor="middle">개발계 DB</text>
+</svg>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div>
+      <div class="hd3">DB 이관 · 운영 전환 준비 (2026.10 ~)</div>
+      <div class="mg4">
+        <div><div class="kw">테이블 213개 구조 변경</div><div class="ds">운영 DB 기존 테이블 123개 변경 · 신규 90개 생성 DDL을 팀에서 작성. 예금·연금형 공용 테이블 재생성과 신규 적금 테이블 23개는 직접 작성</div></div>
+        <div><div class="kw">이관 스크립트 전수 검증</div><div class="ds">기존 상품을 포함한 이관 스크립트 전체(테이블 117개 · 문장 38,688개)를 형상관리 원본과 대조해 차이 0건, 운영 사본 사전점검 372항목 통과</div></div>
+        <div><div class="kw">리허설 실측 반영</div><div class="ds">운영계 최종 리허설의 단계별 실측(이관 계획 60분 → 실제 95분)을 분석해 누락 단계·순서·오류 원인을 정리, 본 이행 시간표에 반영</div></div>
+        <div><div class="kw">이관 데이터 오류 0건</div><div class="ds">운영계 리허설 결과를 직접 만든 정합성 쿼리로 2차 확인 — 기존 테이블 110개 건수·체크섬, 신규 88개 일치</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ P3 — 문제 해결 사례 ═══════════════ -->
+<section class="pb">
+  <div class="sh"><span class="n">02</span><h2>문제 해결 사례</h2><span class="c">문제 → 원인 → 해결 → 결과</span></div>
+  <div class="r4">
+    <div class="r4h"><span></span><span>문제</span><span>원인</span><span class="so">해결</span><span>결과</span></div>
+    <div class="r4r"><div class="r4t"><div class="no num">01</div><div class="pn">운영 전환 · DB 이관</div><div class="pt">운영 데이터 이관 중 코드 체계 불일치</div></div>
+      <div class="r4c"><div class="kw">설계서 ≠ 운영 DB</div><div class="ds">운영 데이터를 새 구조로 옮겨야 했지만 설계서와 운영 DB가 달랐고, PK 없이 인덱스로만 관리되는 테이블도 있었습니다.</div></div>
+      <div class="r4c"><div class="kw">코드 자릿수 · 기준정보 차이</div><div class="ds">상품코드가 원천 1자리, 신규 2자리였고 신규에만 있는 기준정보는 원천에 없어 그대로 옮기면 누락됐습니다.</div></div>
+      <div class="r4c so"><div class="kw">변환 규칙 + 10단계 이관</div><div class="ds">운영 DB를 직접 조회해 변환 규칙을 정하고, 단계마다 검증하며 이관했습니다.</div></div>
+      <div class="r4c"><div class="kw">163만 건 · 73항목 일치</div><div class="ds">12개 테이블 약 163만 건을 이관했고 건수·금액 합계·변환 규칙 대조가 모두 일치했습니다.</div></div>
+    </div>
+    <div class="r4r"><div class="r4t"><div class="no num">02</div><div class="pn">운영 전환 · 정합성 검증</div><div class="pt">건수만으로는 잡을 수 없는 이관 오류 검증</div></div>
+      <div class="r4c"><div class="kw">건수 일치 ≠ 데이터 일치</div><div class="ds">오픈 판정 기준은 건수·체크섬·채번값 일치였지만 확인할 쿼리가 없었고, 건수만 비교하면 값이 잘못 옮겨져도 통과됩니다.</div></div>
+      <div class="r4c"><div class="kw">재생성 이관 · 채번값 정합</div><div class="ds">기존 테이블을 보관하고 새로 만들어 옮기는 방식이라 칸 단위 대조가 필요했고, 채번값도 이관 후 맞춰야 했습니다.</div></div>
+      <div class="r4c so"><div class="kw">체크섬 · 채번 검증 쿼리 설계</div><div class="ds">기존 테이블은 칸별 해시 합으로, 행이 추가되는 테이블은 기대 건수와 행 대조로, 시퀀스 39개는 테이블 최대 번호와 비교하도록 만들었습니다.</div></div>
+      <div class="r4c"><div class="kw">숨은 쓰기 경로 발견</div><div class="ds">운영 리허설의 불일치 1건을 추적해 이관 범위 밖의 쓰기 경로를 찾아냈습니다.</div></div>
+    </div>
+    <div class="r4r"><div class="r4t"><div class="no num">03</div><div class="pn">데이터 정합성</div><div class="pt">신규 상품 조회에 과거 입금 약 2만 건</div></div>
+      <div class="r4c"><div class="kw">신규 상품에 과거 입금 노출</div><div class="ds">신규 상품 입금내역 조회에 2018~2026년 입금 약 2만 건이 함께 나왔습니다.</div></div>
+      <div class="r4c"><div class="kw">가상계좌 재사용 · 원장 미경유</div><div class="ds">기존 상품의 가상계좌를 재편성해 옛 입금 21,437건이 남아 있었고, 쿼리가 원장을 거치지 않았습니다.</div></div>
+      <div class="r4c so"><div class="kw">실데이터 추적으로 원인 확정</div><div class="ds">이관 데이터로 오인될 뻔한 것을 실데이터로 추적해 조회 쿼리 결함으로 확정했습니다.</div></div>
+      <div class="r4c"><div class="kw">원장 기준 조회로 정리</div><div class="ds">조회 범위를 원장 기준으로 한정하도록 정리하고 테스트 지침에 반영했습니다.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ P4 — 금융 업무시스템 ═══════════════ -->
+<section class="pb">
+  <div class="sh"><span class="n">03</span><h2>금융 업무시스템 개발</h2><span class="c">Nexacro · Spring Boot · Oracle 계열 DB</span></div>
+  <p class="intro">대표 프로젝트 이전에 수행한 금융기관 내부 업무시스템 개발입니다. 각 프로젝트에서 맡은 화면의 <b>Nexacro UI, Spring 서버, DB(SQL)까지 직접 개발</b>했습니다.</p>
+  <div class="proj">
+    <div class="pj"><div class="pjh"><span class="nm">군인공제회 장기간부도약적금 도입</span><span class="pd num">2025.09 ~ 2026.04</span><span class="tg"><span class="tag">Spring Boot</span><span class="tag">Nexacro</span></span></div>
+      <div class="pjb"><ul class="pl">
+        <li>신규 적금 상품의 <b>만기 · 중도해약 · 사망 · 퇴직 사유별 지급 프로세스</b>를 설계·개발했습니다.<br>실제 지급이 발생하는 구간이라 <b>사유별 지급액 산출의 정확성</b>에 중점을 뒀습니다.</li>
+        <li>지급 결과를 회계 시스템으로 전송하는 회계전송 로직 개발에 참여했습니다.</li>
+        <li>팀 개발자들이 작성한 <b>소스의 검증</b>을 맡아 개발 리딩 일부를 담당했습니다.</li>
+        <li>신규 상품 요건에 맞춘 이자계산 로직 개발에 참여했습니다.</li>
+      </ul></div></div>
+    <div class="pj"><div class="pjh"><span class="nm">백오피스 솔루션 고도화 (리뉴얼)</span><span class="pd num">2024.11 ~ 2025.09</span><span class="tg"><span class="tag g">Spring + Nexacro</span><span class="tag">→ Spring Boot + eXBuilder6</span></span></div>
+      <div class="pjb"><ul class="pl">
+        <li>운영 중인 Spring + Nexacro 백오피스를 <b>Spring Boot + eXBuilder6로 전환</b>했습니다.<br>기존 기능을 유지한 채 프레임워크를 교체하는 작업입니다.</li>
+        <li>채권 종목·거래 도메인 서비스에 DDD를 적용하는 리팩토링에 참여했습니다.</li>
+      </ul></div></div>
+    <div class="pj"><div class="pjh"><span class="nm">한국수출입은행 공급망안정화기금 시스템 구축</span><span class="pd num">2024.04 ~ 2024.10</span><span class="tg"><span class="tag">Spring Boot</span><span class="tag">Nexacro</span></span></div>
+      <div class="pjb"><ul class="pl">
+        <li><b>기금 출범 일정에 맞춰</b> 채권·단기금융 주문 시스템의 백엔드 개발을 주도했습니다.</li>
+        <li>공급망안정화법의 기금회계 분리 요건에 따라 <b>기관정보 분리 로직</b>을 설계·구현했습니다.</li>
+        <li>개발 서버 관리와 배포도 담당했습니다.</li>
+      </ul></div></div>
+    <div class="pj"><div class="pjh"><span class="nm">교보생명보험 특별계정 운용성과시스템 재구축</span><span class="pd num">2023.05 ~ 2023.12</span><span class="tg"><span class="tag">Spring</span><span class="tag">Nexacro</span></span></div>
+      <div class="pjb"><ul class="pl">
+        <li>주문관리시스템의 대체투자 거래 화면과 백엔드를 개발했습니다.</li>
+        <li>MyBatis Generator를 커스터마이징해 DB 테이블 정보로 기본 <b>SQL·DAO·서비스 코드를 자동 생성하는 도구</b>를 개발했습니다.<br>생성 코드를 팀의 기준 형태로 제시해 <b>개발표준 정립과 코드 통일성</b>에 기여했습니다.</li>
+      </ul></div></div>
+  </div>
+</section>
+
+<!-- ═══════════════ P5 — 사이드 프로젝트 ═══════════════ -->
+<section class="pb" id="side">
+  <div class="sh"><span class="n">04</span><h2>사이드 프로젝트 — 러닝크루 모임 웹 서비스</h2><span class="c">2026.03 ~ 현재 · 5명(개발자 3명) · <a href="https://gigang.team">gigang.team</a> · <a href="https://github.com/Gigang-ST/gigang-client">GitHub</a></span></div>
+  <p class="intro">러닝크루 회원의 일정·모임 참석·기록·회비를 관리하는 웹 서비스(PWA)입니다. 기획 1명 · 디자이너 1명 · 개발자 3명이 업무 외 시간에 개발하며, <b>2026년 7월부터 실사용자 대상으로 운영</b> 중입니다. 모든 변경은 PR 단위로 반영했고, 성능 개선과 결함 수정은 <b>운영 DB 통계와 실데이터로 원인을 확인한 뒤</b> 진행했습니다. 회사의 내부 업무시스템 개발과 달리 <b>실사용자 대상 서비스의 운영과 장애 대응</b>을 직접 경험한 프로젝트입니다.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="l">활동 회원</div><div class="v num">약 150<span class="u">명</span></div><div class="s">활동팀 2팀 · 2026.07 ~ 운영</div></div>
+    <div class="kpi"><div class="l">개발팀 구성</div><div class="v num">5<span class="u">명</span></div><div class="s">기획 1 · 디자이너 1 · 개발자 3</div></div>
+    <div class="kpi" style="grid-column:span 2"><div class="l">본인 담당</div><div class="v" style="font-size:19.5px;margin-top:7px">DB 설계 · 기능 구현 · 성능 개선 · 보안</div></div>
+    <div class="kpi"><div class="l">스택</div><div class="v" style="font-size:15px;line-height:1.4;margin-top:6px">Next.js · TypeScript<br>Supabase(Postgres) · Vercel</div></div>
+  </div>
+
+  <div class="blk">
+    <div class="hd3">주요 개선 · 결함 수정 사례</div>
+    <div class="cases">
+      <div class="cs"><div class="ct">Supabase Realtime 결함 추적 · 84분 장애 대응</div><div class="kv">
+        <span class="k">원인 분석</span><span>pg_stat_statements · PostgREST 로그 → 스키마 캐시 하루 172회 재적재</span>
+        <span class="k">플랫폼 결함 확인</span><span>동일 증상의 Supabase 이슈 추적, 수정 반영 여부 확인 문의</span>
+        <span class="k">완화</span><span>기능 잠정 중단 · statement_timeout 조정 · 실패 응답 캐시 제거</span>
+      </div><div class="cw">장애 대응 · PR #556 · #552</div></div>
+      <div class="cs p"><div class="ct">응답 대기 제거</div><div class="kv">
+        <span class="k">Data Cache · SWR</span><span>평균 395ms RPC → unstable_cache, 만료돼도 이전 값 즉시 응답</span>
+        <span class="k">On-demand Revalidation</span><span>전체 무효화 → 테이블별 revalidateTag, Time-based Revalidation 1시간 안전망</span>
+        <span class="k">쿼리 병렬화</span><span>직렬 왕복 2회 → embedded JOIN 1회, 독립 조회는 Promise.all</span>
+        <span class="k">Optimistic Update</span><span>참석 토글 즉시 반영, 실패 시 rollback</span>
+      </div><div class="cw">성능 · PR #538 · #402 · #157 · #362</div></div>
+      <div class="cs p"><div class="ct">PR마다 성능 자동 측정 및 검증 — Lighthouse CI, CodeRabbit</div><div class="kv">
+        <span class="k">번들 분리</span><span>CSS import로 들어온 876KB 라이브러리 지연 로딩 → Lighthouse 49 → 83</span>
+        <span class="k">PR 자동 측정</span><span>PR 프리뷰 URL 자동 측정 · 결과 댓글, 매일 운영 측정</span>
+        <span class="k">자동 리뷰</span><span>팀의 CodeRabbit 리뷰와 함께 PR마다 성능·코드 지적 확인</span>
+      </div><div class="cw">성능 · CI · PR #326 · #328 · #330</div></div>
+      <div class="cs"><div class="ct">권한 상승 취약점 2건 조치</div><div class="kv">
+        <span class="k">DB 함수 권한</span><span>비로그인 사용자가 공개 키로 임의 회원을 운영자로 승격 가능 → 차단</span>
+        <span class="k">RLS 정책</span><span>회원이 자기 등급·상태를 직접 변경 가능 → 차단</span>
+        <span class="k">처리 순서</span><span>재현 → 수정 → 영향 범위 확인</span>
+      </div><div class="cw">보안 · PR #425 · #647</div></div>
+    </div>
+  </div>
+
+  <div class="harness blk">
+    <div>
+      <div class="hd3">AI 개발 워크플로우 직접 설계 — jmloop</div>
+      <div class="pr1"><b>문제</b> AI 코딩 도구가 보안·성능 결함을 놓치고 같은 실수를 반복 → <b>Claude Code용 개발 워크플로우 직접 설계</b> (기강 · 회사 Java/Spring 공용)</div>
+      <div class="kv kv2">
+        <span class="k">원인별 재수행</span><span>검증 실패 시 코드 버그는 구현, 요구사항 오류는 분석 단계로 복귀</span>
+        <span class="k">실행 기반 검증</span><span>테스트 통과가 아니라 실제 실행으로 정상·예외 케이스 확인</span>
+        <span class="k">공통 엔진 · 스택 규칙</span><span>워크플로우는 공통, Java/Spring · Next.js/Supabase 규칙은 설정 파일로 분리</span>
+        <span class="k">이슈 기록 누적</span><span>작업 중 이슈를 문서화하고 다음 작업 시작 시 먼저 참조</span>
+      </div>
+    </div>
+    <div>
+      <div class="hd3">워크플로우 구조</div>
+<div class="dgwrap" style="padding:8px 6px 4px">
+<svg class="dg" viewBox="0 0 340 118" role="img" aria-label="jmloop 워크플로우 구조">
+  <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+  <marker id="ag2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--flag)"/></marker></defs>
+  <rect class="bxU" x="4" y="14" width="56" height="30" rx="3"/><text class="t" x="32" y="34" text-anchor="middle">분석</text>
+  <rect class="bxU" x="72" y="14" width="56" height="30" rx="3"/><text class="t" x="100" y="34" text-anchor="middle">설계</text>
+  <rect class="bxU" x="140" y="14" width="56" height="30" rx="3"/><text class="t" x="168" y="34" text-anchor="middle">구현</text>
+  <rect class="bxAcc" x="208" y="14" width="56" height="30" rx="3"/><text class="tW" x="236" y="34" text-anchor="middle">검증</text>
+  <rect class="bxU" x="276" y="14" width="60" height="30" rx="3"/><text class="t" x="306" y="34" text-anchor="middle">완료</text>
+  <path class="lnA" d="M60 29 H69" marker-end="url(#ah2)"/><path class="lnA" d="M128 29 H137" marker-end="url(#ah2)"/>
+  <path class="lnA" d="M196 29 H205" marker-end="url(#ah2)"/><path class="lnA" d="M264 29 H273" marker-end="url(#ah2)"/>
+  <path d="M228 44 V62 H176 V47" fill="none" stroke="var(--flag)" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#ag2)"/>
+  <text class="ts" x="170" y="66" text-anchor="end">코드 버그 → 구현</text>
+  <path d="M244 44 V92 H32 V47" fill="none" stroke="var(--flag)" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#ag2)"/>
+  <text class="ts" x="138" y="108" text-anchor="middle">요구사항·설계 오류 → 분석</text>
+  <path d="M306 44 V86" class="lnG" marker-end="url(#ah2)"/><text class="ts" x="306" y="100" text-anchor="middle">이슈 기록</text>
+</svg></div>
+      <div class="small" style="margin-top:4px">보안 등 위험 점검은 항상 수행하고, 나머지 단계는 작업 규모에 따라 축소합니다.</div>
+      <div class="hd3" style="margin-top:10px">팀 개발 프로세스</div>
+      <div class="chips"><span class="g">GitHub Actions</span><span>PR별 Lighthouse 측정</span><span>매일 운영 Lighthouse</span><span>PR 제목 규칙 검사</span><span>자동 릴리스 · 버전 태그</span><span>dev → main 배포 PR 생성</span><span class="g">리뷰 · 문서</span><span>CodeRabbit 자동 리뷰</span><span>ADR(설계 결정 기록)</span></div><div class="small" style="margin-top:5px">설계는 팀 회의에서 결정, 구현은 기능 단위로 분담</div>
+    </div>
+  </div>
+  <div class="foot"><span>김준민 · 백엔드 개발자 포트폴리오</span><span>2026.12</span></div>
+</section>
+
+</div>
+</body>
+</html>
