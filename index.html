@@ -364,8 +364,10 @@ a{ color:var(--accent); text-decoration:none; border-bottom:1px solid var(--acce
       <div class="cs"><div class="ct">Supabase Realtime 결함 추적 · 84분 장애 대응</div><div class="kv">
         <span class="k">원인 분석</span><span>pg_stat_statements · PostgREST 로그 → 스키마 캐시 하루 172회 재적재</span>
         <span class="k">플랫폼 결함 확인</span><span>동일 증상의 Supabase 이슈 추적, 수정 반영 여부 확인 문의</span>
-        <span class="k">완화</span><span>기능 잠정 중단 · statement_timeout 조정 · 실패 응답 캐시 제거</span>
-      </div><div class="cw">장애 대응 · PR #556 · #552</div></div>
+        <span class="k">완화</span><span>기능 잠정 중단 · statement_timeout 조정</span>
+        <span class="k">캐시 오염 차단</span><span>장애 중 빈 응답이 캐시에 남아 최대 2시간 넘게 빈 화면 → 실패는 캐시하지 않고 직전 값 유지</span>
+        <span class="k">결과</span><span>스키마 캐시 재적재 하루 210회 → 0회 · RPC p99 35.9초 → 1.1초 · 3초 초과 요청 1,105건 → 0건</span>
+      </div><div class="cw">장애 대응 · PR #556 · #554 · #552</div></div>
       <div class="cs p"><div class="ct">응답 대기 제거</div><div class="kv">
         <span class="k">Data Cache · SWR</span><span>평균 395ms RPC → unstable_cache, 만료돼도 이전 값 즉시 응답</span>
         <span class="k">On-demand Revalidation</span><span>전체 무효화 → 테이블별 revalidateTag, Time-based Revalidation 1시간 안전망</span>
@@ -373,7 +375,7 @@ a{ color:var(--accent); text-decoration:none; border-bottom:1px solid var(--acce
         <span class="k">Optimistic Update</span><span>참석 토글 즉시 반영, 실패 시 rollback · 버튼 잠금 대신 재진입 가드로 연타 중복 요청 차단</span>
       </div><div class="cw">성능 · PR #538 · #402 · #157 · #362</div></div>
       <div class="cs p"><div class="ct">PR마다 성능 자동 측정 및 검증 — Lighthouse CI, CodeRabbit</div><div class="kv">
-        <span class="k">번들 분리</span><span>CSS import로 들어온 876KB 라이브러리 지연 로딩 → Lighthouse 49 → 83</span>
+        <span class="k">번들 분리</span><span>CSS import 한 줄이 876KB 라이브러리를 홈 공용 번들에 끌어들인 것을 찾아 지연 로딩으로 분리 → Lighthouse 49 → 83 · TBT 1,880ms → 150ms</span>
         <span class="k">PR 자동 측정</span><span>PR 프리뷰 URL 자동 측정 · 결과 댓글, 매일 운영 측정</span>
         <span class="k">자동 리뷰</span><span>팀의 CodeRabbit 리뷰와 함께 PR마다 성능·코드 지적 확인</span>
       </div><div class="cw">성능 · CI · PR #326 · #328 · #330</div></div>
