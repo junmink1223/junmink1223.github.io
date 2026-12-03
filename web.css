@@ -13,9 +13,7 @@ section{ margin-top:56px; }
 .dgwrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
 a{ overflow-wrap:anywhere; }
 .masthead .lead, .intro, ul.pl li{ word-break:keep-all; overflow-wrap:break-word; }
-.masthead .lead b{ color:#E6EEF8; font-weight:600; }
-/* 첫 문단 핵심 — 개발 자동화 파이프라인만 형광펜 강조 */
-.masthead .lead .hl{ color:#fff; font-weight:700; background:linear-gradient(transparent 52%, #3C6AAE 52%); padding:0 3px; }
+.masthead .lead b{ color:#fff; font-weight:700; }
 
 @media (max-width:860px){
   body{ box-shadow:none; }
